@@ -1,0 +1,94 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 🔹 BODY con background Pokédex */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  background-image: url("./assets/background-pokedex.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  position: relative;
+  z-index: 0;
+}
+
+/* 🔹 Overlay para bajar opacidad SIN romper nada */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(245, 245, 245, 0.75); /* ajustá 0.65–0.85 si querés */
+  z-index: -1;
+}
+
+/* Colors por tipo de Pokémon */
+.fire { background-color: #fd7d24; color: #fff; }
+.water { background-color: #4592c4; color: #fff; }
+.grass { background-color: #9bcc50; color: #fff; }
+.electric { background-color: #eed535; color: #000; }
+.bug { background-color: #729f3f; color: #fff; }
+.normal { background-color: #a4acaf; color: #fff; }
+.poison { background-color: #b97fc9; color: #fff; }
+
+.card {
+  border-radius: 12px;
+  border: 2px solid #ccc;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background-color: #f5f5f5;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card-title {
+  font-weight: bold;
+}
+
+button {
+  border-radius: 50px;
+  padding: 0.5em 1em;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+button.btn-warning:hover {
+  transform: scale(1.05);
+  background-color: #ffcb05;
+  color: #000;
+}
+
+select.form-select {
+  max-width: 250px;
+  margin: 0 auto;
+}
+
+h1, h4 {
+  text-align: center;
+}
+
+/* Fuente opcional Pokémon (NO aplicada por defecto) */
+.pokemon-font {
+  font-family: 'Press Start 2P', cursive;
+  letter-spacing: 1px;
+}
